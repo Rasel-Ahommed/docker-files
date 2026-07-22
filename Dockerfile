@@ -2,8 +2,8 @@ FROM php:8.4-fpm
 
 ## install system dependencies and php extensions
 RUN apt-get update && apt-get install -y \
-unzip git curl libzip-dev zip default-mysql-client \
-&& docker-php-ext-install pdo pdo_mysql zip\
+    unzip git curl libzip-dev zip default-mysql-client \
+    && docker-php-ext-install pdo pdo_mysql zip
 
 ## install composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -22,4 +22,4 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 
-CMD ["php-fpm", ".F"]
+CMD ["php-fpm", "-F"]
