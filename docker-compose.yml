@@ -1,7 +1,7 @@
 services:
   app:
     build:
-      context:
+      context: .
       dockerfile: Dockerfile
     container_name: laravel-app   ## name of the container. you can change it
     volumes:
@@ -10,7 +10,7 @@ services:
       - .env
     depends_on:
       mysql: 
-        conditions: service_healthy ## wait for mysql to be ready
+        condition: service_healthy ## wait for mysql to be ready
     restart: unless-stopped  ## restart the container if it fails
 
 
