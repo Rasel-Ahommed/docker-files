@@ -1,0 +1,7 @@
+node_modules
+vendor
+.git
+.env
+DockerFile
+docker-compose.yml
+nginx/default.conf
